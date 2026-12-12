@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { OPPORTUNITIES, OPPORTUNITY_CATEGORIES, FIELD_TAGS, type Opportunity } from '@/lib/opportunities';
+import { OPPORTUNITIES, OPPORTUNITY_CATEGORIES, FIELD_TAGS, fundingKinds, FUNDING_OPTIONS, type Opportunity } from '@/lib/opportunities';
 import { supabase } from '@/lib/supabase';
 import { useAuth } from '@/context/AuthContext';
 import { Link } from '@/components/Link';
@@ -80,6 +80,7 @@ export function OpportunitiesPage() {
   const [category, setCategory] = useState<string>('All');
   const [level, setLevel] = useState<string>('');
   const [field, setField] = useState<string>('');
+  const [funding, setFunding] = useState<string>('');
   const [savedSlugs, setSavedSlugs] = useState<Set<string>>(new Set());
   const [showSavedOnly, setShowSavedOnly] = useState(false);
 
@@ -112,10 +113,15 @@ export function OpportunitiesPage() {
       if (level && !o.levels.includes(level)) return false;
       if (field && !o.fields.includes(field) && !o.fields.includes('Any field')) return false;
       if (showSavedOnly && !savedSlugs.has(o.slug)) return false;
+      if (funding) {
+        const kinds = fundingKinds(o);
+        if (!kinds.length) return false;
+        if (funding !== 'any' && !kinds.includes(funding as never)) return false;
+      }
       if (q && !(`${o.name} ${o.organizer} ${o.description} ${o.fields.join(' ')}`.toLowerCase().includes(q))) return false;
       return true;
     });
-  }, [query, category, level, field, showSavedOnly, savedSlugs]);
+  }, [query, category, level, field, funding, showSavedOnly, savedSlugs]);
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
@@ -159,6 +165,15 @@ export function OpportunitiesPage() {
               <option value="">All fields</option>
               {FIELD_TAGS.map((f) => (
                 <option key={f} value={f}>{f}</option>
+              ))}
+            </select>
+            <select
+              value={funding}
+              onChange={(e) => setFunding(e.target.value)}
+              className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 outline-none focus:border-sky-400"
+            >
+              {FUNDING_OPTIONS.map((f) => (
+                <option key={f.value} value={f.value}>{f.label}</option>
               ))}
             </select>
             {session && (

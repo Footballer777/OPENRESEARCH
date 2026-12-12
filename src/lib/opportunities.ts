@@ -1059,6 +1059,25 @@ export const OPPORTUNITIES: Opportunity[] = [
   },
 ];
 
+export type FundingKind = 'pays' | 'aid' | 'free';
+
+export function fundingKinds(o: Opportunity): FundingKind[] {
+  const c = o.cost.toLowerCase();
+  const kinds: FundingKind[] = [];
+  if (/^paid|stipend|\bscholarship\b(\s+up|\s+\+|$)|^grant$|^award$|award$|grant\b/.test(c) && !/all-expenses/.test(c)) kinds.push('pays');
+  if (/aid|waiver|scholarships available|generous/.test(c)) kinds.push('aid');
+  if (c.startsWith('free')) kinds.push('free');
+  return kinds;
+}
+
+export const FUNDING_OPTIONS: { value: string; label: string }[] = [
+  { value: '', label: 'Any funding' },
+  { value: 'any', label: 'Has funding support' },
+  { value: 'pays', label: 'Pays you (stipend, award)' },
+  { value: 'aid', label: 'Financial aid available' },
+  { value: 'free', label: 'Free to enter' },
+];
+
 export const OPPORTUNITY_CATEGORIES = ['All', 'Competition', 'Program', 'Internship', 'Journal', 'Camp', 'Fair'] as const;
 
 export const FIELD_TAGS = ['Any field', 'STEM', 'Biology', 'Chemistry', 'Physics', 'Math', 'Computer science', 'Engineering', 'Aerospace', 'Robotics', 'Astronomy', 'Environmental', 'Marine biology', 'Ecology', 'Neuroscience', 'Genetics', 'Bioinformatics', 'Medicine', 'Bioengineering', 'Plant science', 'Data science', 'AI', 'Cybersecurity', 'Humanities', 'History', 'Social science', 'Psychology', 'Business', 'Journalism', 'Arts', 'Music', 'Policy'] as const;

@@ -19,7 +19,7 @@
 
 - Aesthetic direction per `.bolt/prompt`: beautiful, non-cookie-cutter, production-worthy — avoid template-feel layouts.
 - Sticky top navigation with six sections; footer with quick links.
-- Cards/list rows for opportunities with metadata (level, field, selectivity); filter bar patterns.
+- Opportunities filter bar: search + dropdowns (level, field, category, funding) that stack/combine; listing rows carry metadata (level, field, selectivity, cost).
 - Community: colored avatar circles per user; vote rails; tag chips.
 - Lucide React for icons/logos (no other icon/UI packages unless necessary).
 
@@ -29,11 +29,13 @@
 - Backend: Supabase — auth, community posts/votes/comments, planner tasks, saved opportunities.
 - Full sign in/sign up required: username, research level, avatar color picked at signup; all user data syncs to account (no browser-only persistence for planner/bookmarks).
 - Row-level security enforced in Supabase (users can only edit own posts, votes, tasks); verified zero security warnings.
+- Funding filter added to opportunities hub: dropdown classifies listings' free-text cost details into four buckets — has funding support, pays you (stipend/award), financial aid available, free to enter — via a helper that normalizes varied cost strings ("Paid stipend", "Tuition, aid available", "Small fee, waivers", etc.). Filter composes with search, level, field, category.
 - Single-file site was refactored into a proper multi-page app with a clean router structure.
 
 ## Open questions & assumptions
 
 - Auth flow and community posting not yet verified in a live preview — user should test sign-up flow.
+- Funding filter relies on parsing free-text cost fields; classification may mislabel unusual cost descriptions.
 - Assumed audience is students at multiple levels (HS/UG) given filter-by-level design.
 - Moderation/anti-spam for community not yet addressed.
 - No content pipeline for keeping the 100+ opportunity listings current — may need periodic manual updates or user submissions.
